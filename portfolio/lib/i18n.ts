@@ -29,7 +29,7 @@ const es = {
   meta: {
     title: "Santiago Natalichio — Desarrollador de software",
     description:
-      "Desarrollador de software y estudiante de último año de Ingeniería en Sistemas (UTN La Plata). Backends en Python y Ruby, interfaces en React, y las pruebas junto con cada funcionalidad.",
+      "Desarrollador de software y estudiante de último año de Ingeniería en Sistemas (UTN La Plata). Backends en Python, Go y Ruby, interfaces en React, despliegue en AWS con Terraform, y proyectos de ciberseguridad e IA.",
     ogAlt:
       "Santiago Natalichio, desarrollador de software y estudiante de Ingeniería en Sistemas en la UTN La Plata",
   },
@@ -58,7 +58,7 @@ const es = {
   },
   hero: {
     lead: "Desarrollador de software y estudiante de último año de Ingeniería en Sistemas de Información en la UTN La Plata.",
-    body: "Hoy trabajo en HIDRAGIS, un sistema de alerta temprana de inundaciones del grupo de investigación GIDAS. Programo backends en Python y Ruby, interfaces en React, y escribo las pruebas junto con cada funcionalidad.",
+    body: "Hoy trabajo en HIDRAGIS, un sistema de alerta temprana de inundaciones del grupo de investigación GIDAS. Programo backends en Python, Go y Ruby e interfaces en React, y escribo las pruebas junto con cada funcionalidad. Por mi cuenta despliego en AWS con Terraform y armo proyectos de ciberseguridad e IA.",
     seeProjects: "Ver proyectos",
     downloadResume: "Descargar CV",
     writeMe: "Escribirme",
@@ -90,15 +90,16 @@ const es = {
       "Dibujo de una traza de calles en damero con diagonales. Una zona anegada rayada corta el camino corto, marcado como excluido; la ruta de evacuación, en rojo, va del vecino al refugio rodeando el agua.",
   },
   projects: {
-    title: "Cinco proyectos, del modelo de datos al despliegue.",
+    title: "Siete proyectos, del modelo de datos al despliegue.",
     lead: "En cada ficha está qué hice yo, con qué stack y qué quedó medido.",
     count: (n: number) => `${n} proyectos`,
     seeProject: "Ver el proyecto",
     allTitle: "Proyectos",
     allLead: "Todo lo que construí hasta ahora, con su contexto, su stack y dónde está el código.",
     allMetaDescription:
-      "Proyectos de Santiago Natalichio: OneStock, Sistema Inmune, EventHub, turnos odontológicos para el CECQ y la tienda online PowerFit.",
+      "Proyectos de Santiago Natalichio: SOC Assistant, tdf-share, OneStock, Sistema Inmune, EventHub, turnos odontológicos para el CECQ y la tienda online PowerFit.",
     hasCode: "Con código",
+    hasDemo: "Con demo",
     privateCode: "Código privado",
     back: "Volver al índice",
     whatIDid: "Qué hice",
@@ -113,6 +114,8 @@ const es = {
     seeRepo: "Ver repositorio",
     notPublished: "Privado",
     seeCode: "Ver el código",
+    demo: "Demo",
+    seeDemo: "Abrir la demo",
     next: "Siguiente proyecto",
     otherProjects: "Otros proyectos",
     schematic: "Esquema",
@@ -227,7 +230,7 @@ const en: Dict = {
   meta: {
     title: "Santiago Natalichio — Software developer",
     description:
-      "Software developer in his final year of Information Systems Engineering (UTN La Plata, Argentina). Backends in Python and Ruby, React front ends, and tests written alongside each feature.",
+      "Software developer in his final year of Information Systems Engineering (UTN La Plata, Argentina). Backends in Python, Go and Ruby, React front ends, AWS deployments with Terraform, and security and AI projects.",
     ogAlt:
       "Santiago Natalichio, software developer and Information Systems Engineering student at UTN La Plata",
   },
@@ -256,7 +259,7 @@ const en: Dict = {
   },
   hero: {
     lead: "Software developer in my final year of Information Systems Engineering at UTN La Plata, Argentina.",
-    body: "I work on HIDRAGIS, a flood early-warning system at the GIDAS research lab. I write backends in Python and Ruby and front ends in React, and I write the tests alongside each feature.",
+    body: "I work on HIDRAGIS, a flood early-warning system at the GIDAS research lab. I write backends in Python, Go and Ruby and front ends in React, and I write the tests alongside each feature. On my own I deploy to AWS with Terraform and build security and AI projects.",
     seeProjects: "See projects",
     downloadResume: "Download CV",
     writeMe: "Email me",
@@ -288,15 +291,16 @@ const en: Dict = {
       "Drawing of a grid street layout with diagonals. A hatched flooded area cuts the short path, marked as excluded; the evacuation route, in red, goes from the resident to the shelter around the water.",
   },
   projects: {
-    title: "Five projects, from the data model to deployment.",
+    title: "Seven projects, from the data model to deployment.",
     lead: "Each page says what I did, with which stack, and what was measured.",
     count: (n: number) => `${n} projects`,
     seeProject: "See the project",
     allTitle: "Projects",
     allLead: "Everything I've built so far, with its context, its stack and where the code lives.",
     allMetaDescription:
-      "Projects by Santiago Natalichio: OneStock, Sistema Inmune, EventHub, a dental scheduling system for CECQ and the PowerFit online store.",
+      "Projects by Santiago Natalichio: SOC Assistant, tdf-share, OneStock, Sistema Inmune, EventHub, a dental scheduling system for CECQ and the PowerFit online store.",
     hasCode: "Code available",
+    hasDemo: "Live demo",
     privateCode: "Private code",
     back: "Back to the index",
     whatIDid: "What I did",
@@ -311,6 +315,8 @@ const en: Dict = {
     seeRepo: "See repository",
     notPublished: "Private",
     seeCode: "See the code",
+    demo: "Demo",
+    seeDemo: "Open the demo",
     next: "Next project",
     otherProjects: "Other projects",
     schematic: "Schematic",

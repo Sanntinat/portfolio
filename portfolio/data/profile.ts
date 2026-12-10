@@ -71,6 +71,10 @@ const education = [
     title: b("Analista de Sistemas (título intermedio)", "Systems Analyst (intermediate degree)"),
     where: b("UTN La Plata · 2025", "UTN La Plata · 2025"),
   },
+  {
+    title: b("Junior Cybersecurity Analyst Career Path", "Junior Cybersecurity Analyst Career Path"),
+    where: b("Cisco Networking Academy · en curso", "Cisco Networking Academy · in progress"),
+  },
 ]
 
 const languages = [
@@ -79,11 +83,17 @@ const languages = [
 ]
 
 const skills = [
-  { label: b("Lenguajes", "Languages"), value: "Python · TypeScript · JavaScript · Ruby · SQL" },
+  { label: b("Lenguajes", "Languages"), value: "Python · Go · TypeScript · JavaScript · Ruby · SQL" },
   { label: b("Backend", "Backend"), value: "Django · Django REST Framework · FastAPI · Ruby on Rails" },
   { label: b("Frontend", "Frontend"), value: "React · Next.js · React Native · MUI · TanStack Query · Leaflet" },
   { label: b("Datos y GIS", "Data and GIS"), value: "PostgreSQL · PostGIS · pgRouting · GeoServer" },
-  { label: b("Pruebas y DevOps", "Testing and DevOps"), value: "pytest · Playwright · RSpec · Docker · GitHub Actions · Git" },
+  {
+    label: b("Cloud y DevOps", "Cloud and DevOps"),
+    value: "AWS (Lambda, API Gateway, DynamoDB, S3, CloudFront, IAM) · Terraform · Docker · GitHub Actions · Oracle Cloud",
+  },
+  { label: b("IA", "AI"), value: "RAG · Amazon Bedrock · embeddings · Ollama · LLM APIs" },
+  { label: b("Seguridad", "Security"), value: "MITRE ATT&CK · OpenTDF · Keycloak · OpenID Connect" },
+  { label: b("Pruebas", "Testing"), value: "pytest · Playwright · RSpec · Git" },
   { label: b("Redes", "Networking"), value: "MikroTik RouterOS · BGP · OSPF · VRRP · GNS3" },
 ]
 
@@ -120,6 +130,14 @@ const pipeline = [
       "They ship in the same pull request as the feature, and CI keeps anything red out."
     ),
     tool: "pytest · RSpec · Playwright",
+  },
+  {
+    stage: b("Despliegue", "Deployment"),
+    detail: b(
+      "La infraestructura también es código: se revisa en un PR y se despliega desde la CI, sin claves guardadas ni cambios a mano.",
+      "Infrastructure is code too: it gets reviewed in a pull request and deployed from CI, with no stored keys and no manual changes."
+    ),
+    tool: "Terraform · GitHub Actions · AWS",
   },
 ]
 

@@ -29,6 +29,8 @@ type ProjectData = {
   to: string | "present"
   tech: string[]
   github: string | null
+  /** Demo pública, si la hay. */
+  demo?: string | null
   shots: Shot[]
   schematic?: Schematic
   highlights: Bi[]
@@ -45,6 +47,7 @@ export type Project = {
   to: string | "present"
   tech: string[]
   github: string | null
+  demo: string | null
   shots: { src: string; w: number; h: number; alt: string; caption: string; fit: "cover" | "contain" }[]
   schematic?: { title: string; nodes: string[] }[]
   highlights: string[]
@@ -55,6 +58,225 @@ export type Project = {
 const b = (es: string, en: string): Bi => ({ es, en })
 
 const data: ProjectData[] = [
+  {
+    slug: "soc-assistant",
+    title: b("SOC Assistant", "SOC Assistant"),
+    context: b("Proyecto personal · demo online", "Personal project · live demo"),
+    summary: b(
+      "Analizador de logs serverless en AWS que detecta ataques en logs de SSH, MikroTik, nginx y CloudTrail, explica cada línea sospechosa y une las alertas en incidentes.",
+      "Serverless log analyzer on AWS that detects attacks in SSH, MikroTik, nginx and CloudTrail logs, explains every suspicious line and links alerts into incidents."
+    ),
+    from: "2026-12",
+    to: "present",
+    tech: [
+      "Go",
+      "React 19",
+      "TypeScript",
+      "AWS Lambda",
+      "API Gateway",
+      "DynamoDB",
+      "S3",
+      "CloudFront",
+      "Amazon Bedrock",
+      "Terraform",
+      "GitHub Actions",
+    ],
+    github: null,
+    demo: "https://d36hetk75vxhib.cloudfront.net",
+    shots: [
+      {
+        src: "/projects/soc-assistant/decodificador.png",
+        w: 1440,
+        h: 900,
+        alt: b(
+          "Log de SSH analizado: una línea abierta campo por campo con el motivo por el que es sospechosa, y a la derecha la alerta de fuerza bruta con login exitoso y su evidencia línea por línea",
+          "Analyzed SSH log: one line opened field by field with the reason it is suspicious, and on the right the brute force with successful login alert and its line-by-line evidence"
+        ),
+        caption: b(
+          "Cualquier línea se decodifica campo por campo, y las marcadas dicen primero por qué son sospechosas.",
+          "Any line can be decoded field by field, and flagged lines say first why they are suspicious."
+        ),
+      },
+      {
+        src: "/projects/soc-assistant/log-de-un-dia.png",
+        w: 1440,
+        h: 1000,
+        alt: b(
+          "Un día entero de logs de un router MikroTik: 5342 líneas, la franja de actividad en el tiempo con el tramo de las alertas marcado y un incidente con sus etapas de ATT&CK",
+          "A whole day of MikroTik router logs: 5,342 lines, the activity strip over time with the alert window marked, and an incident with its ATT&CK stages"
+        ),
+        caption: b(
+          "Un día entero de un router: la franja muestra dónde están las alertas y tres de ellas se unen en un incidente con sus etapas de ATT&CK.",
+          "A whole day from a router: the strip shows where the alerts are, and three of them join into one incident with its ATT&CK stages."
+        ),
+        fit: "contain",
+      },
+      {
+        src: "/projects/soc-assistant/metricas.png",
+        w: 1440,
+        h: 1150,
+        alt: b(
+          "Página de métricas con la precisión y el recall de cada regla sobre 34 logs etiquetados",
+          "Metrics page with each rule's precision and recall on 34 labeled logs"
+        ),
+        caption: b(
+          "Precisión y recall de cada regla sobre 34 logs etiquetados. La CI comprueba que no cambien sin querer.",
+          "Precision and recall per rule on 34 labeled logs. CI checks they don't change by accident."
+        ),
+        fit: "contain",
+      },
+      {
+        src: "/projects/soc-assistant/ejemplos.png",
+        w: 1440,
+        h: 900,
+        alt: b(
+          "Banco de ejemplos con ataques clásicos por entorno y un escáner web buscando archivos sensibles e inyección SQL",
+          "Example bank with classic attacks per environment and a web scanner probing for sensitive files and SQL injection"
+        ),
+        caption: b(
+          "El banco de ejemplos: ataques clásicos y días normales para practicar antes de mirar la respuesta.",
+          "The example bank: classic attacks and normal days to practice on before looking at the answer."
+        ),
+        fit: "contain",
+      },
+    ],
+    highlights: [
+      b(
+        "Diseñé y desplegué un analizador de logs serverless en AWS, con Go en Lambda detrás de API Gateway, DynamoDB, S3 y un front en React 19 servido por CloudFront",
+        "Designed and deployed a serverless log analyzer on AWS, with Go on Lambda behind API Gateway, DynamoDB, S3 and a React 19 front end served through CloudFront"
+      ),
+      b(
+        "Aprovisioné toda la infraestructura con Terraform y automaticé el despliegue desde GitHub Actions vía OIDC, con roles IAM de mínimo privilegio y sin claves de larga duración",
+        "Provisioned all infrastructure with Terraform and automated deploys from GitHub Actions via OIDC, with least-privilege IAM roles and no long-lived keys"
+      ),
+      b(
+        "Escribí reglas de detección para logs de SSH, MikroTik, nginx y CloudTrail mapeadas a MITRE ATT&CK, con correlación entre fuentes en incidentes con línea de tiempo",
+        "Wrote detection rules for SSH, MikroTik, nginx and CloudTrail logs mapped to MITRE ATT&CK, with cross-source correlation into incident timelines"
+      ),
+      b(
+        "Construí un asistente RAG sobre Amazon Bedrock (embeddings de Titan, S3 Vectors y Nova) que explica cada alerta citando sus fuentes",
+        "Built a RAG assistant on Amazon Bedrock (Titan embeddings, S3 Vectors and Nova) that explains each alert with cited sources"
+      ),
+      b(
+        "Limité el costo a USD 5 por mes con alertas de AWS Budgets al 80 % y una política IAM que bloquea los roles de la app al llegar al 100 %",
+        "Capped cost at USD 5/month with AWS Budgets alerts at 80% and an automatic deny-all IAM policy on the app's roles at 100%"
+      ),
+    ],
+    architecture: [
+      b(
+        "Front en React 19 y TypeScript (Vite) en un bucket S3 privado, servido por CloudFront con Origin Access Control",
+        "React 19 and TypeScript (Vite) front end in a private S3 bucket, served by CloudFront with Origin Access Control"
+      ),
+      b(
+        "API en Go sobre Lambda detrás de API Gateway, con límite de pedidos y validación estricta del cuerpo; resultados e historial en DynamoDB",
+        "Go API on Lambda behind API Gateway, with throttling and strict body validation; results and history in DynamoDB"
+      ),
+      b(
+        "Archivos de hasta 10 MiB: los grandes van directo del navegador a S3 con una URL prefirmada, y la Lambda los analiza y los borra",
+        "Files up to 10 MiB: large ones go straight from the browser to S3 through a presigned URL, and the Lambda analyzes and deletes them"
+      ),
+      b(
+        "RAG con Amazon Bedrock: embeddings de Titan en S3 Vectors y Nova para redactar la explicación, con el modelo detrás de una interfaz",
+        "RAG on Amazon Bedrock: Titan embeddings in S3 Vectors and Nova to write the explanation, with the model behind an interface"
+      ),
+      b(
+        "Terraform para toda la infraestructura y GitHub Actions con OIDC para probar, medir la detección y desplegar",
+        "Terraform for all the infrastructure, and GitHub Actions with OIDC to test, score detection and deploy"
+      ),
+    ],
+    results: [
+      {
+        what: b("Detección sobre 34 logs etiquetados", "Detection on 34 labeled logs"),
+        value: b("80 % de precisión · 90 % de recall", "80% precision · 90% recall"),
+      },
+      {
+        what: b("Log de 10 MiB (unas 100.000 líneas)", "10 MiB log (about 100,000 lines)"),
+        value: b("Analizado en menos de 100 ms", "Analyzed in under 100 ms"),
+      },
+      {
+        what: b("Tope de gasto en AWS", "AWS spending cap"),
+        value: b("USD 5 por mes, con corte automático", "USD 5/month, with automatic cutoff"),
+      },
+    ],
+  },
+  {
+    slug: "tdf-share",
+    title: b("tdf-share", "tdf-share"),
+    context: b("Open source · Apache-2.0", "Open source · Apache-2.0"),
+    summary: b(
+      "Archivos compartidos que se protegen solos: cada archivo se cifra con OpenTDF y lleva adentro su política de acceso, y un clasificador sugiere qué tan sensible es.",
+      "File sharing where every file protects itself: each one is encrypted with OpenTDF and carries its own access policy, and a classifier suggests how sensitive it is."
+    ),
+    from: "2026-12",
+    to: "present",
+    tech: ["Go", "React 19", "TypeScript", "OpenTDF", "Keycloak", "OpenID Connect", "PostgreSQL", "Docker", "Ollama", "Terraform", "GitHub Actions"],
+    github: "https://github.com/Sanntinat/tdf-share",
+    shots: [
+      {
+        src: "/projects/tdf-share/clasificacion.png",
+        w: 1440,
+        h: 1125,
+        alt: b(
+          "Subida de un contrato: el clasificador lo califica como confidencial por un CUIT y una marca de confidencialidad, y la usuaria elige el departamento que puede abrirlo",
+          "Uploading a contract: the classifier rates it confidential because of a tax ID and a confidentiality marking, and the user picks the department that can open it"
+        ),
+        caption: b(
+          "Al subir un contrato, el clasificador lo califica como confidencial y explica por qué. El nivel se puede subir, nunca bajar.",
+          "When a contract is uploaded, the classifier rates it confidential and says why. The level can go up, never down."
+        ),
+      },
+      {
+        src: "/projects/tdf-share/biblioteca.png",
+        w: 1440,
+        h: 1296,
+        alt: b(
+          "La biblioteca de alice con sus archivos, el nivel de cada uno y quién puede abrirlo",
+          "alice's library with her files, each one's level and who can open it"
+        ),
+        caption: b(
+          "La biblioteca: cada archivo con su nivel, quién puede abrirlo y el .tdf cifrado para descargar.",
+          "The library: each file with its level, who can open it and the encrypted .tdf to download."
+        ),
+        fit: "contain",
+      },
+    ],
+    highlights: [
+      b(
+        "Construí un sistema autoalojado para compartir archivos cifrados con OpenTDF, Keycloak (OpenID Connect) y un backend en Go, que se levanta con un solo docker compose",
+        "Built self-hosted encrypted file sharing on OpenTDF, Keycloak (OpenID Connect) and a Go backend, started with a single docker compose up"
+      ),
+      b(
+        "Hice que el backend use el token de cada persona para cifrar, abrir y listar, así la decisión la toma la plataforma y el registro nombra a quien lo pidió",
+        "Made the backend use each person's own token to encrypt, open and list files, so the platform makes the decision and the log names who asked"
+      ),
+      b(
+        "Desarrollé un clasificador de documentos por reglas (Luhn, CUIT, CBU) con un LLM opcional (Ollama, OpenAI o Anthropic) que puede subir la sensibilidad pero nunca bajarla",
+        "Developed a document classifier with rules (Luhn, CUIT, CBU) and an optional LLM (Ollama, OpenAI-compatible or Anthropic) that can raise sensitivity but never lower it"
+      ),
+      b(
+        "Escribí Terraform para AWS (EC2 Graviton) y Oracle Cloud y workflows de GitHub Actions para desplegar, mover el sitio entre nubes y hacer backups cifrados a S3",
+        "Wrote Terraform for AWS (Graviton EC2) and Oracle Cloud plus GitHub Actions workflows to deploy, move the site between clouds and run encrypted backups to S3"
+      ),
+    ],
+    architecture: [
+      b(
+        "Backend en Go y front en React 19; inicio de sesión con Keycloak (OpenID Connect con PKCE)",
+        "Go backend and React 19 front end; sign-in through Keycloak (OpenID Connect with PKCE)"
+      ),
+      b(
+        "OpenTDF decide el acceso con dos atributos, nivel y departamentos, mapeados a los grupos de Keycloak por un comando de setup",
+        "OpenTDF decides access with two attributes, level and departments, mapped to Keycloak groups by a setup command"
+      ),
+      b(
+        "Clasificador por reglas con un LLM opcional detrás de una interfaz; si el modelo no responde, responden las reglas",
+        "Rule-based classifier with an optional LLM behind an interface; if the model is down, the rules still answer"
+      ),
+      b(
+        "Docker Compose con imágenes multi-arquitectura, Caddy con HTTPS automático y backups cifrados con age",
+        "Docker Compose with multi-arch images, Caddy with automatic HTTPS and backups encrypted with age"
+      ),
+    ],
+  },
   {
     slug: "onestock",
     title: b("OneStock", "OneStock"),
@@ -551,6 +773,7 @@ export function getProjects(lang: Lang): Project[] {
     to: p.to,
     tech: p.tech,
     github: p.github,
+    demo: p.demo ?? null,
     shots: p.shots.map((s) => ({
       src: s.src,
       w: s.w,
