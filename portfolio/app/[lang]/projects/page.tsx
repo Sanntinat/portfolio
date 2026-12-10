@@ -71,7 +71,7 @@ export default async function ProjectsPage({ params }: { params: Promise<{ lang:
               </div>
 
               <span className="flex items-center gap-3 justify-self-start sm:justify-self-end">
-                <span className="annot text-ink-faint">{project.github ? t.hasCode : t.privateCode}</span>
+                <span className="annot text-ink-faint">{project.demo ? t.hasDemo : project.github ? t.hasCode : t.privateCode}</span>
                 <ArrowUpRight
                   aria-hidden
                   className="size-5 text-ink-faint transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-mark"

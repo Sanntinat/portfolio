@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowLeft, ArrowRight, Github } from "lucide-react"
+import { ArrowLeft, ArrowRight, ExternalLink, Github } from "lucide-react"
 
 import Schematic from "@/components/projects/Schematic"
 import { actionClass } from "@/components/ui/action"
@@ -171,19 +171,47 @@ export default async function ProjectPage({
                   )
                 }
               />
+              {project.demo && (
+                <Row
+                  field={t.demo}
+                  value={
+                    <a
+                      href={project.demo}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline decoration-rule underline-offset-4 hover:text-mark hover:decoration-mark"
+                    >
+                      {project.demo.replace(/^https?:\/\//, "")}
+                    </a>
+                  }
+                />
+              )}
             </dl>
 
-            {project.github && (
-              <div className="border-t border-rule p-4">
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={`${actionClass("solid")} w-full justify-center`}
-                >
-                  <Github className="size-4" strokeWidth={1.5} />
-                  {t.seeCode}
-                </a>
+            {(project.demo || project.github) && (
+              <div className="flex flex-col gap-3 border-t border-rule p-4">
+                {project.demo && (
+                  <a
+                    href={project.demo}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={`${actionClass("solid")} w-full justify-center`}
+                  >
+                    <ExternalLink className="size-4" strokeWidth={1.5} />
+                    {t.seeDemo}
+                  </a>
+                )}
+                {project.github && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={`${actionClass(project.demo ? undefined : "solid")} w-full justify-center`}
+                  >
+                    <Github className="size-4" strokeWidth={1.5} />
+                    {t.seeCode}
+                  </a>
+                )}
               </div>
             )}
           </div>
