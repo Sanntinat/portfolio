@@ -65,7 +65,7 @@ const experience = {
 const education = [
   {
     title: b("Ingeniería en Sistemas de Información", "Information Systems Engineering"),
-    where: b("UTN La Plata · último año", "UTN La Plata · final year"),
+    where: b("UTN La Plata · egreso previsto dic. 2026", "UTN La Plata · expected Dec 2026"),
   },
   {
     title: b("Analista de Sistemas (título intermedio)", "Systems Analyst (intermediate degree)"),
