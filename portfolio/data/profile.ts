@@ -8,7 +8,7 @@ import type { Bi, Lang } from "@/lib/i18n"
 const b = (es: string, en: string): Bi => ({ es, en })
 
 const experience = {
-  role: b("Practicante de Desarrollo de Software (PPS)", "Software Engineering Intern"),
+  role: b("Práctica Profesional Supervisada", "Supervised Professional Internship"),
   org: b("GIDAS, grupo de investigación de la UTN La Plata", "GIDAS research lab, UTN La Plata"),
   from: "2026-08",
   to: "present" as const,
