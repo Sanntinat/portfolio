@@ -29,9 +29,9 @@ const es = {
   meta: {
     title: "Santiago Natalichio — Desarrollador de software",
     description:
-      "Desarrollador de software y estudiante de último año de Ingeniería en Sistemas (UTN La Plata). Backends en Python, Go y Ruby, interfaces en React, despliegue en AWS con Terraform, y proyectos de ciberseguridad e IA.",
+      "Desarrollador de software e Ingeniero en Sistemas de Información (UTN La Plata, título en trámite). Backends en Python, Go y Ruby, interfaces en React, despliegue en AWS con Terraform, y proyectos de ciberseguridad e IA.",
     ogAlt:
-      "Santiago Natalichio, desarrollador de software y estudiante de Ingeniería en Sistemas en la UTN La Plata",
+      "Santiago Natalichio, desarrollador de software e Ingeniero en Sistemas de Información por la UTN La Plata",
   },
   sections: {
     inicio: "Inicio",
@@ -57,7 +57,7 @@ const es = {
     toggle: "Cambiar tema",
   },
   hero: {
-    lead: "Desarrollador de software y estudiante de último año de Ingeniería en Sistemas de Información en la UTN La Plata.",
+    lead: "Desarrollador de software e Ingeniero en Sistemas de Información recibido en la UTN La Plata (título en trámite).",
     body: "Hoy trabajo en HIDRAGIS, un sistema de alerta temprana de inundaciones del grupo de investigación GIDAS. Programo backends en Python, Go y Ruby e interfaces en React, y escribo las pruebas junto con cada funcionalidad. Por mi cuenta despliego en AWS con Terraform y armo proyectos de ciberseguridad e IA.",
     seeProjects: "Ver proyectos",
     downloadResume: "Descargar CV",
@@ -230,9 +230,9 @@ const en: Dict = {
   meta: {
     title: "Santiago Natalichio — Software developer",
     description:
-      "Software developer in his final year of Information Systems Engineering (UTN La Plata, Argentina). Backends in Python, Go and Ruby, React front ends, AWS deployments with Terraform, and security and AI projects.",
+      "Software developer and Information Systems Engineering graduate (UTN La Plata, Argentina). Backends in Python, Go and Ruby, React front ends, AWS deployments with Terraform, and security and AI projects.",
     ogAlt:
-      "Santiago Natalichio, software developer and Information Systems Engineering student at UTN La Plata",
+      "Santiago Natalichio, software developer and Information Systems Engineering graduate from UTN La Plata",
   },
   sections: {
     inicio: "Home",
@@ -258,7 +258,7 @@ const en: Dict = {
     toggle: "Change theme",
   },
   hero: {
-    lead: "Software developer in my final year of Information Systems Engineering at UTN La Plata, Argentina.",
+    lead: "Software developer and Information Systems Engineering graduate from UTN La Plata, Argentina (December 2026, diploma pending).",
     body: "I work on HIDRAGIS, a flood early-warning system at the GIDAS research lab. I write backends in Python, Go and Ruby and front ends in React, and I write the tests alongside each feature. On my own I deploy to AWS with Terraform and build security and AI projects.",
     seeProjects: "See projects",
     downloadResume: "Download CV",
